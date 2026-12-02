@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.11 - 2026-12-02
+
+- Add ZhipuAI `glm-5.4` through shared contract 1.3.11 (catalog revision 29),
+  with 1M context, 128K output, multimodal input, tools, JSON object mode,
+  streaming, and low/high/max reasoning effort.
+
 ## 0.3.10 - 2026-11-20
 
 - Adopt shared contract 1.3.10 and catalog revision 28 with `gemini-4-hydrogen`:

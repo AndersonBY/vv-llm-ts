@@ -4,15 +4,15 @@
  */
 import type { ModelConfig } from "../types.js";
 
-export const CONTRACT_VERSION = "1.3.11" as const;
+export const CONTRACT_VERSION = "1.3.12" as const;
 export const CONTRACT_SCHEMA_VERSION = 2 as const;
 export const CONTRACT_FIXTURE_VERSION = 2 as const;
-export const CONTRACT_CATALOG_REVISION = 29 as const;
-export const CONTRACT_CONSUMER_LOCK_SHA256 = "a8b59d9678f5317308fc1150e7cb6aecc812edec617cfd47b8126595d9efa03c" as const;
-export const CONTRACT_MANIFEST_SHA256 = "7d2bc1143bebcdea9a953835c10a3fcb2ad0d5478a3c9873123a541c79d3f684" as const;
-export const CONTRACT_CHECKSUMS_SHA256 = "3e90b334308b83d4bd26ed6bf769ff556fdc1fa3b814778d6544578e5a79d4a7" as const;
+export const CONTRACT_CATALOG_REVISION = 30 as const;
+export const CONTRACT_CONSUMER_LOCK_SHA256 = "8938a3c4464053a789221536a226920ddd8bba98515acb1526db18d302f54944" as const;
+export const CONTRACT_MANIFEST_SHA256 = "f3e3e407ad316e5f2ab02b7c3e4b90a347544a873ef13cd9fa8608fdef832eb1" as const;
+export const CONTRACT_CHECKSUMS_SHA256 = "2e4b3e3fb72f0e7545cf208c54bba4f936da7cd546cf5074b1bf2473aede226f" as const;
 export const CONTRACT_ARTIFACTS = {
-  "catalog/default-chat-catalog.json": "40fc19c182b96c8184ec8ef7af5cd4db937324a7a3689634eba4386747719531",
+  "catalog/default-chat-catalog.json": "dd6fd8a824020d5fc6331bdfa3a7386afd4425419d6478e102e5ff52d3bf3baf",
   "fixtures/decisions.v1.json": "910fafaf8bf87420603ac155b95ced298d7671099e9eb5adbb3abc1257b5e9c4",
   "fixtures/openai-compatible.v2.json": "b0bec6f100377be20dd0bc2646024667fd8f3bf164976143d4d6c30e1e7f7e48",
   "fixtures/reasoning-effort.v1.json": "943d77546491f68132ab7f4e777b65bdd1cd8dea34804347da379faa5b6e4228",
@@ -2422,6 +2422,36 @@ export const DEFAULT_MODEL_CONFIGS: readonly ContractCatalogModelConfig[] = [
     "native_multimodal": false,
     "capabilities": {
       "reasoning_efforts": []
+    }
+  },
+  {
+    "backend": "minimax",
+    "id": "MiniMax-M4",
+    "context_length": 1000000,
+    "max_output_tokens": 262144,
+    "function_call_available": true,
+    "response_format_available": false,
+    "native_multimodal": true,
+    "capabilities": {
+      "tools": true,
+      "structured_output": "none",
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "streaming": true,
+      "thinking": "always_enabled",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ]
     }
   },
   {

@@ -1,13 +1,13 @@
 {
   "format": "vv-llm-contract-consumer-lock.v1",
-  "contract_version": "1.3.11",
+  "contract_version": "1.3.12",
   "schema_version": 2,
   "fixture_version": 2,
-  "catalog_revision": 29,
-  "manifest_sha256": "7d2bc1143bebcdea9a953835c10a3fcb2ad0d5478a3c9873123a541c79d3f684",
-  "checksums_sha256": "3e90b334308b83d4bd26ed6bf769ff556fdc1fa3b814778d6544578e5a79d4a7",
+  "catalog_revision": 30,
+  "manifest_sha256": "f3e3e407ad316e5f2ab02b7c3e4b90a347544a873ef13cd9fa8608fdef832eb1",
+  "checksums_sha256": "2e4b3e3fb72f0e7545cf208c54bba4f936da7cd546cf5074b1bf2473aede226f",
   "artifacts": {
-    "catalog/default-chat-catalog.json": "40fc19c182b96c8184ec8ef7af5cd4db937324a7a3689634eba4386747719531",
+    "catalog/default-chat-catalog.json": "dd6fd8a824020d5fc6331bdfa3a7386afd4425419d6478e102e5ff52d3bf3baf",
     "fixtures/decisions.v1.json": "910fafaf8bf87420603ac155b95ced298d7671099e9eb5adbb3abc1257b5e9c4",
     "fixtures/openai-compatible.v2.json": "b0bec6f100377be20dd0bc2646024667fd8f3bf164976143d4d6c30e1e7f7e48",
     "fixtures/reasoning-effort.v1.json": "943d77546491f68132ab7f4e777b65bdd1cd8dea34804347da379faa5b6e4228",

@@ -2243,6 +2243,35 @@
           "capabilities": {
             "reasoning_efforts": []
           }
+        },
+        "MiniMax-M4": {
+          "id": "MiniMax-M4",
+          "context_length": 1000000,
+          "max_output_tokens": 262144,
+          "function_call_available": true,
+          "response_format_available": false,
+          "native_multimodal": true,
+          "capabilities": {
+            "tools": true,
+            "structured_output": "none",
+            "input_modalities": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output_modalities": [
+              "text"
+            ],
+            "streaming": true,
+            "thinking": "always_enabled",
+            "reasoning_efforts": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          }
         }
       }
     },

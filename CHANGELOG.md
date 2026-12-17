@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.13 - 2026-12-17
+
+- Add `gpt-6.3-astra` through shared contract 1.3.13 (catalog revision 31).
+
 ## 0.3.12 - 2026-12-05
 
 - Add `MiniMax-M4` through shared contract 1.3.12 (catalog revision 30).

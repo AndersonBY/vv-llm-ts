@@ -1784,6 +1784,34 @@
             ]
           }
         },
+        "gpt-6.3-astra": {
+          "id": "gpt-6.3-astra",
+          "context_length": 1050000,
+          "max_output_tokens": 128000,
+          "function_call_available": true,
+          "response_format_available": true,
+          "native_multimodal": true,
+          "capabilities": {
+            "tools": true,
+            "structured_output": "json_schema",
+            "input_modalities": [
+              "text",
+              "image",
+              "audio"
+            ],
+            "output_modalities": [
+              "text"
+            ],
+            "streaming": true,
+            "reasoning_efforts": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ]
+          }
+        },
         "gpt-6.2-sol": {
           "id": "gpt-6.2-sol",
           "context_length": 1050000,

@@ -151,6 +151,17 @@ test("default client consumes the pinned contract catalog and metadata", () => {
     assert.deepEqual(client.getModelConfig(id), expected);
   }
   const glmFlash = client.getModelConfig("glm-5.3-flash");
+  const astra63 = client.getModelConfig("gpt-6.3-astra");
+  assert.equal(astra63?.context_length, 1_050_000);
+  assert.equal(astra63?.max_output_tokens, 128_000);
+  assert.deepEqual(astra63?.capabilities, {
+    tools: true,
+    structured_output: "json_schema",
+    input_modalities: ["text", "image", "audio"],
+    output_modalities: ["text"],
+    streaming: true,
+    reasoning_efforts: ["low", "medium", "high", "xhigh", "max"],
+  });
   const terra = client.getModelConfig("gpt-6.1-terra");
   assert.equal(terra?.context_length, 1_050_000);
   assert.equal(terra?.max_output_tokens, 128_000);
@@ -163,9 +174,9 @@ test("default client consumes the pinned contract catalog and metadata", () => {
     input_modalities: ["text", "image"],
     reasoning_efforts: ["none", "low", "medium", "high", "xhigh", "max"],
   });
-  assert.equal(CONTRACT_VERSION, "1.3.12");
-  assert.equal(CONTRACT_CATALOG_REVISION, 30);
-  assert.equal(CONTRACT_CONSUMER_LOCK_SHA256, "8938a3c4464053a789221536a226920ddd8bba98515acb1526db18d302f54944");
+  assert.equal(CONTRACT_VERSION, "1.3.13");
+  assert.equal(CONTRACT_CATALOG_REVISION, 31);
+  assert.equal(CONTRACT_CONSUMER_LOCK_SHA256, "d1d63c2b305aab540c320e55e4a9cacd46c5231a67d306f40bb5c034fdd328b3");
   assert.equal(client.modelCatalog, DEFAULT_MODEL_CATALOG);
   assert.equal(vision?.max_image_dimension, 8192);
   assert.equal(vision?.capabilities?.thinking, "configurable");

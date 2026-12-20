@@ -7,12 +7,12 @@ import type { ModelConfig } from "../types.js";
 export const CONTRACT_VERSION = "1.3.13" as const;
 export const CONTRACT_SCHEMA_VERSION = 2 as const;
 export const CONTRACT_FIXTURE_VERSION = 2 as const;
-export const CONTRACT_CATALOG_REVISION = 31 as const;
-export const CONTRACT_CONSUMER_LOCK_SHA256 = "d1d63c2b305aab540c320e55e4a9cacd46c5231a67d306f40bb5c034fdd328b3" as const;
-export const CONTRACT_MANIFEST_SHA256 = "30d1c667b31758a6f331925144201089950500b0ecd0312a49aface144619a8b" as const;
-export const CONTRACT_CHECKSUMS_SHA256 = "930c2416304a41136c7d920dd3faeba5dc157a8c272160473294bc90299d79ea" as const;
+export const CONTRACT_CATALOG_REVISION = 32 as const;
+export const CONTRACT_CONSUMER_LOCK_SHA256 = "262cce119c046241d12eadf2ef6349769c2a534a7167d8e5c3a4431c87819f17" as const;
+export const CONTRACT_MANIFEST_SHA256 = "cd397cd96473776540d374e5c783f63decf880e80d9d6385cd5bb414301ad66d" as const;
+export const CONTRACT_CHECKSUMS_SHA256 = "a26e777b9bc2b094e52c70a420dc95a084fb8c8c1ebef88ce6bc9a0f298df7f2" as const;
 export const CONTRACT_ARTIFACTS = {
-  "catalog/default-chat-catalog.json": "f2314ad7beb74cd15943ffe1d455417967f2a29309d5de498be13a7c6ab3d443",
+  "catalog/default-chat-catalog.json": "d842cd5c169612491c432570fdace2b5c1f4089cb5482eb8092e4777d68d3e11",
   "fixtures/decisions.v1.json": "910fafaf8bf87420603ac155b95ced298d7671099e9eb5adbb3abc1257b5e9c4",
   "fixtures/openai-compatible.v2.json": "b0bec6f100377be20dd0bc2646024667fd8f3bf164976143d4d6c30e1e7f7e48",
   "fixtures/reasoning-effort.v1.json": "943d77546491f68132ab7f4e777b65bdd1cd8dea34804347da379faa5b6e4228",
@@ -1418,7 +1418,11 @@ export const DEFAULT_MODEL_CONFIGS: readonly ContractCatalogModelConfig[] = [
     "max_output_tokens": 32768,
     "function_call_available": false,
     "response_format_available": false,
-    "native_multimodal": false
+    "native_multimodal": false,
+    "capabilities": {
+      "reasoning_efforts": [],
+      "thinking": "always_enabled"
+    }
   },
   {
     "backend": "openai",
@@ -1559,7 +1563,10 @@ export const DEFAULT_MODEL_CONFIGS: readonly ContractCatalogModelConfig[] = [
     "max_output_tokens": 128000,
     "function_call_available": true,
     "response_format_available": true,
-    "native_multimodal": true
+    "native_multimodal": true,
+    "capabilities": {
+      "reasoning_efforts": []
+    }
   },
   {
     "backend": "openai",
@@ -1568,7 +1575,15 @@ export const DEFAULT_MODEL_CONFIGS: readonly ContractCatalogModelConfig[] = [
     "max_output_tokens": 128000,
     "function_call_available": true,
     "response_format_available": true,
-    "native_multimodal": true
+    "native_multimodal": true,
+    "capabilities": {
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "thinking": "configurable"
+    }
   },
   {
     "backend": "openai",
@@ -1614,7 +1629,15 @@ export const DEFAULT_MODEL_CONFIGS: readonly ContractCatalogModelConfig[] = [
     "max_output_tokens": 128000,
     "function_call_available": true,
     "response_format_available": true,
-    "native_multimodal": true
+    "native_multimodal": true,
+    "capabilities": {
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "thinking": "configurable"
+    }
   },
   {
     "backend": "openai",
@@ -1623,7 +1646,15 @@ export const DEFAULT_MODEL_CONFIGS: readonly ContractCatalogModelConfig[] = [
     "max_output_tokens": 128000,
     "function_call_available": true,
     "response_format_available": true,
-    "native_multimodal": true
+    "native_multimodal": true,
+    "capabilities": {
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "thinking": "configurable"
+    }
   },
   {
     "backend": "openai",
@@ -1632,7 +1663,15 @@ export const DEFAULT_MODEL_CONFIGS: readonly ContractCatalogModelConfig[] = [
     "max_output_tokens": 128000,
     "function_call_available": true,
     "response_format_available": true,
-    "native_multimodal": true
+    "native_multimodal": true,
+    "capabilities": {
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "thinking": "configurable"
+    }
   },
   {
     "backend": "openai",
@@ -1641,7 +1680,10 @@ export const DEFAULT_MODEL_CONFIGS: readonly ContractCatalogModelConfig[] = [
     "max_output_tokens": 128000,
     "function_call_available": true,
     "response_format_available": true,
-    "native_multimodal": true
+    "native_multimodal": true,
+    "capabilities": {
+      "reasoning_efforts": []
+    }
   },
   {
     "backend": "openai",
@@ -1674,7 +1716,10 @@ export const DEFAULT_MODEL_CONFIGS: readonly ContractCatalogModelConfig[] = [
     "max_output_tokens": 128000,
     "function_call_available": true,
     "response_format_available": true,
-    "native_multimodal": true
+    "native_multimodal": true,
+    "capabilities": {
+      "reasoning_efforts": []
+    }
   },
   {
     "backend": "openai",
@@ -2016,6 +2061,38 @@ export const DEFAULT_MODEL_CONFIGS: readonly ContractCatalogModelConfig[] = [
         "high",
         "xhigh",
         "max"
+      ]
+    }
+  },
+  {
+    "backend": "openai",
+    "id": "o1",
+    "context_length": 200000,
+    "max_output_tokens": 100000,
+    "function_call_available": true,
+    "response_format_available": true,
+    "native_multimodal": true,
+    "capabilities": {
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
+      ]
+    }
+  },
+  {
+    "backend": "openai",
+    "id": "o3-pro",
+    "context_length": 200000,
+    "max_output_tokens": 100000,
+    "function_call_available": true,
+    "response_format_available": true,
+    "native_multimodal": true,
+    "capabilities": {
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high"
       ]
     }
   },

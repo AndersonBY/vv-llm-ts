@@ -3,7 +3,7 @@
   "contract_version": "1.3.13",
   "schema_version": 2,
   "fixture_version": 2,
-  "catalog_revision": 31,
+  "catalog_revision": 32,
   "checksums": "checksums.sha256",
   "contract": {
     "name": "vv-llm-contract",
@@ -12,7 +12,7 @@
   "revisions": {
     "schema": "v2",
     "fixture": "v2",
-    "catalog": "v31"
+    "catalog": "v32"
   },
   "provenance": {
     "openai_compatible_fixture": {
@@ -21,7 +21,7 @@
     },
     "default_chat_catalog": {
       "source": "vv-llm-contract/catalog/default-chat-catalog.json",
-      "sha256": "f2314ad7beb74cd15943ffe1d455417967f2a29309d5de498be13a7c6ab3d443"
+      "sha256": "d842cd5c169612491c432570fdace2b5c1f4089cb5482eb8092e4777d68d3e11"
     }
   },
   "artifacts": {

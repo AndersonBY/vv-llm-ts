@@ -1,5 +1,7 @@
 # vv-llm-ts
 
+[English README](./README.md)
+
 `vv-llm-ts` 是面向 Node 20+、ESM 的轻量 TypeScript 客户端，使用原生
 `fetch`，没有运行时依赖，覆盖 OpenAI-compatible 的 chat、SSE 流式输出、
 tool calls、多模态内容、embeddings 和标准化 rerank。

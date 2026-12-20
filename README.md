@@ -1,5 +1,7 @@
 # vv-llm-ts
 
+[中文文档](./README_ZH.md)
+
 `vv-llm-ts` is a small Node 20+ ESM client for the common OpenAI-compatible HTTP
 surface shared by the Python and Rust `vv-llm` implementations. It uses the
 native `fetch` API and has no runtime dependencies.

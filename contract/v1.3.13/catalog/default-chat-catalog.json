@@ -1292,7 +1292,11 @@
           "max_output_tokens": 32768,
           "function_call_available": false,
           "response_format_available": false,
-          "native_multimodal": false
+          "native_multimodal": false,
+          "capabilities": {
+            "reasoning_efforts": [],
+            "thinking": "always_enabled"
+          }
         },
         "o3": {
           "id": "o3",
@@ -1423,7 +1427,10 @@
           "max_output_tokens": 128000,
           "function_call_available": true,
           "response_format_available": true,
-          "native_multimodal": true
+          "native_multimodal": true,
+          "capabilities": {
+            "reasoning_efforts": []
+          }
         },
         "gpt-5-codex": {
           "id": "gpt-5-codex",
@@ -1431,7 +1438,15 @@
           "max_output_tokens": 128000,
           "function_call_available": true,
           "response_format_available": true,
-          "native_multimodal": true
+          "native_multimodal": true,
+          "capabilities": {
+            "reasoning_efforts": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "thinking": "configurable"
+          }
         },
         "gpt-5-pro": {
           "id": "gpt-5-pro",
@@ -1474,7 +1489,15 @@
           "max_output_tokens": 128000,
           "function_call_available": true,
           "response_format_available": true,
-          "native_multimodal": true
+          "native_multimodal": true,
+          "capabilities": {
+            "reasoning_efforts": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "thinking": "configurable"
+          }
         },
         "gpt-5.1-codex-mini": {
           "id": "gpt-5.1-codex-mini",
@@ -1482,7 +1505,15 @@
           "max_output_tokens": 128000,
           "function_call_available": true,
           "response_format_available": true,
-          "native_multimodal": true
+          "native_multimodal": true,
+          "capabilities": {
+            "reasoning_efforts": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "thinking": "configurable"
+          }
         },
         "gpt-5.1-codex-max": {
           "id": "gpt-5.1-codex-max",
@@ -1490,7 +1521,15 @@
           "max_output_tokens": 128000,
           "function_call_available": true,
           "response_format_available": true,
-          "native_multimodal": true
+          "native_multimodal": true,
+          "capabilities": {
+            "reasoning_efforts": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "thinking": "configurable"
+          }
         },
         "gpt-5.1-chat": {
           "id": "gpt-5.1-chat",
@@ -1498,7 +1537,10 @@
           "max_output_tokens": 128000,
           "function_call_available": true,
           "response_format_available": true,
-          "native_multimodal": true
+          "native_multimodal": true,
+          "capabilities": {
+            "reasoning_efforts": []
+          }
         },
         "gpt-5.2": {
           "id": "gpt-5.2",
@@ -1529,7 +1571,10 @@
           "max_output_tokens": 128000,
           "function_call_available": true,
           "response_format_available": true,
-          "native_multimodal": true
+          "native_multimodal": true,
+          "capabilities": {
+            "reasoning_efforts": []
+          }
         },
         "gpt-5.3-codex": {
           "id": "gpt-5.3-codex",
@@ -1856,6 +1901,36 @@
               "high",
               "xhigh",
               "max"
+            ]
+          }
+        },
+        "o1": {
+          "id": "o1",
+          "context_length": 200000,
+          "max_output_tokens": 100000,
+          "function_call_available": true,
+          "response_format_available": true,
+          "native_multimodal": true,
+          "capabilities": {
+            "reasoning_efforts": [
+              "low",
+              "medium",
+              "high"
+            ]
+          }
+        },
+        "o3-pro": {
+          "id": "o3-pro",
+          "context_length": 200000,
+          "max_output_tokens": 100000,
+          "function_call_available": true,
+          "response_format_available": true,
+          "native_multimodal": true,
+          "capabilities": {
+            "reasoning_efforts": [
+              "low",
+              "medium",
+              "high"
             ]
           }
         }

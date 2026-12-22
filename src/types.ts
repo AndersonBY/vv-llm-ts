@@ -221,6 +221,7 @@ export interface ModelCapabilities {
 /** Provider-neutral model metadata, kept close to the Python/Rust fields. */
 export interface ModelConfig {
   id: string;
+  backend?: string;
   enabled?: boolean;
   context_length?: number;
   max_output_tokens?: number;

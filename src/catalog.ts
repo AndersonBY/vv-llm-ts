@@ -35,6 +35,8 @@ export type { ModelConfig } from "./types.js";
 /** A user-owned catalog that can be shared by chat, embedding, and rerank calls. */
 export class ModelCatalog {
   private readonly entries: Map<string, ModelConfig>;
+  private inherited?: ReadonlyMap<string, ModelConfig>;
+  private snapshot: ReadonlyMap<string, ModelConfig> | undefined;
 
   public constructor(configs: Iterable<ModelConfig> | Record<string, ModelConfig> = []) {
     this.entries = new Map<string, ModelConfig>();
@@ -63,28 +65,54 @@ export class ModelCatalog {
     }
     const decisions = config.capabilities?.decision_types;
     if (decisions != null && (!Array.isArray(decisions) || decisions.some((kind) => !["predicate", "choice", "score"].includes(kind)) || new Set(decisions).size !== decisions.length)) throw new TypeError("decision_types must contain unique supported types");
-    this.entries.set(config.id, { enabled: true, ...config });
+    this.entries.set(config.id, { enabled: true, ...structuredClone(config) });
+    this.snapshot = undefined;
     return this;
   }
 
+  /** Share a stable catalog snapshot. Only overrides are stored per client. */
+  public fork(): ModelCatalog {
+    const child = new ModelCatalog();
+    child.inherited = this.view();
+    return child;
+  }
+
+  private view(): ReadonlyMap<string, ModelConfig> {
+    if (!this.snapshot) {
+      const merged = new Map(this.inherited);
+      for (const [id, entry] of this.entries) merged.set(id, entry);
+      this.snapshot = merged;
+    }
+    return this.snapshot;
+  }
+
+  private lookup(modelId: string): ModelConfig | undefined {
+    return this.entries.get(modelId) ?? this.inherited?.get(modelId);
+  }
+
   public get(modelId: string): ModelConfig | undefined {
-    return this.entries.get(modelId);
+    const config = this.lookup(modelId);
+    return config && structuredClone(config);
+  }
+
+  public backend(modelId: string): string | undefined {
+    return this.lookup(modelId)?.backend;
   }
 
   public has(modelId: string): boolean {
-    return this.entries.has(modelId);
+    return this.lookup(modelId) !== undefined;
   }
 
   public list(): ModelConfig[] {
-    return [...this.entries.values()].map((config) => ({ ...config }));
+    return structuredClone([...this.view().values()]);
   }
 
   public enabled(modelId: string): boolean {
-    return this.entries.get(modelId)?.enabled !== false;
+    return this.lookup(modelId)?.enabled !== false;
   }
 
   public capabilities(modelId: string): ModelCapabilities | undefined {
-    const config = this.entries.get(modelId);
+    const config = this.lookup(modelId);
     if (!config) {
       return undefined;
     }
@@ -98,7 +126,7 @@ export class ModelCatalog {
       input_modalities: modalities,
       output_modalities: ["text"],
       streaming: true,
-      ...config.capabilities,
+      ...structuredClone(config.capabilities),
     };
   }
 }

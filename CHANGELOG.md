@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 - 2026-12-23
+
+- Share model catalog snapshots across settings clients and isolate alias overrides. Use ModelCatalog.add to update entries. Reads now return copies.
+- Preserve full histories and provider defaults. Map explicit output limits for OpenAI reasoning models using catalog capabilities. An explicit max_completion_tokens takes precedence.
+
 ## 0.3.14 - 2026-12-22
 
 - Add `qwen4-max` and `qwen4-35b-a3b` through shared contract 1.3.14 (catalog revision 33).

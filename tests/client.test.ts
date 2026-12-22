@@ -932,3 +932,40 @@ test("Kimi K3.1 Pro exposes the official limits and effort choices", () => {
     assert.throws(() => validateReasoningEffort("kimi-k3.1-pro", effort, model?.capabilities, "strict"), /reasoning_effort/);
   }
 });
+
+test("settings clients share a stable catalog snapshot and isolate aliases and overrides", () => {
+  const catalog = new ModelCatalog([{ id: "shared", capabilities: { tools: true } }, { id: "custom" }]);
+  const settings = { endpoints: [{ id: "test", api_base: "http://127.0.0.1" }], backends: { openai: { models: { custom: { id: "custom", endpoints: [{ endpoint_id: "test", model_id: "wire" }] } } } } };
+  const options = { backend: "openai", model: "custom", modelCatalog: catalog };
+  const first = createChatClientFromSettings(settings, options).client.modelCatalog;
+  const second = createChatClientFromSettings(settings, options).client.modelCatalog;
+  assert.deepEqual(first.list().map(entry => entry.id), ["shared", "custom", "wire"]);
+  assert.equal(catalog.has("wire"), false);
+  catalog.add({ id: "later" });
+  assert.equal(first.has("later"), false);
+  first.add({ id: "shared", enabled: false });
+  assert.equal(second.enabled("shared"), true);
+  assert.equal(first.enabled("shared"), false);
+  const copy = second.get("shared")!;
+  copy.capabilities!.tools = false;
+  assert.equal(second.capabilities("shared")?.tools, true);
+  assert.equal(first.fork().enabled("shared"), false);
+});
+
+test("explicit output limits respect OpenAI capabilities and other providers", async () => {
+  const bodies: Record<string, unknown>[] = [];
+  const client = new VvLlmClient({ fetch: async (_url, init) => {
+    bodies.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+    return new Response(JSON.stringify({ choices: [] }), { headers: { "content-type": "application/json" } });
+  }});
+  const messages = [{ role: "user" as const, content: "x".repeat(2000) }];
+  await client.create({ model: "gpt-5", messages });
+  await client.create({ model: "gpt-5", messages, max_tokens: 77 });
+  await client.create({ model: "gpt-4o", messages, max_tokens: 78 });
+  await client.create({ model: "deepseek-v4-flash", messages, max_tokens: 79 });
+  await client.create({ model: "gpt-5", messages, max_tokens: 81, max_completion_tokens: 80 });
+  assert.deepEqual(bodies.map(b => [b.max_tokens, b.max_completion_tokens]), [
+    [undefined, undefined], [undefined, 77], [78, undefined], [79, undefined], [undefined, 80],
+  ]);
+  assert.deepEqual(bodies[0]?.messages, messages);
+});

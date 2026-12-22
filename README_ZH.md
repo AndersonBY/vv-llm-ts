@@ -6,6 +6,8 @@
 `fetch`，没有运行时依赖，覆盖 OpenAI-compatible 的 chat、SSE 流式输出、
 tool calls、多模态内容、embeddings 和标准化 rerank。
 
+通过配置创建的客户端共享模型目录快照，各自保留局部覆盖。请用 `ModelCatalog.add` 更新目录，修改查询返回的对象不会影响目录。聊天默认发送完整历史并省略输出上限。OpenAI 推理模型会将 `max_tokens` 映射到 `max_completion_tokens`，同时指定时以后者为准。
+
 ## 能力边界
 
 | 能力 | 状态 |

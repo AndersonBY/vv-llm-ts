@@ -214,9 +214,9 @@ function createClientFromSettings(
   if (kind === "chat" && resolved.endpoint.response_api) {
     throw new VvLlmError("Responses endpoints are not supported by the TypeScript OpenAI-compatible client", { kind: "configuration" });
   }
-  const catalog = new ModelCatalog((options.modelCatalog ?? options.model_catalog ?? DEFAULT_MODEL_CATALOG).list());
+  const catalog = (options.modelCatalog ?? options.model_catalog ?? DEFAULT_MODEL_CATALOG).fork();
   catalog.add({ ...resolved.model, id: resolved.model_id });
-  catalog.add({ ...resolved.model, id: options.model });
+  if (options.model !== resolved.model_id) catalog.add({ ...resolved.model, id: options.model });
   const endpointHeaders = resolved.endpoint.headers ?? {};
   const clientHeaders = options.headers ? new Headers(options.headers) : new Headers();
   for (const [key, value] of Object.entries(endpointHeaders)) {
@@ -229,7 +229,6 @@ function createClientFromSettings(
     headers: clientHeaders,
     modelCatalog: catalog,
   };
-  delete (clientOptions as Record<string, unknown>).backend;
   delete (clientOptions as Record<string, unknown>).model;
   return { client: new VvLlmClient(clientOptions), resolved };
 }
@@ -288,9 +287,9 @@ export function createDecisionClientFromSettings(settings: Settings, options: Se
   if (endpoint.is_azure || endpoint.is_vertex || endpoint.is_bedrock || (endpoint.endpoint_type && !["default", "openai"].includes(endpoint.endpoint_type))) {
     throw new VvLlmError("Decision client requires an OpenAI endpoint", { kind: "configuration" });
   }
-  const catalog = new ModelCatalog((options.modelCatalog ?? options.model_catalog ?? DEFAULT_MODEL_CATALOG).list());
+  const catalog = (options.modelCatalog ?? options.model_catalog ?? DEFAULT_MODEL_CATALOG).fork();
   catalog.add({ ...resolved.model, id: resolved.model_id });
-  catalog.add({ ...resolved.model, id: options.model });
+  if (options.model !== resolved.model_id) catalog.add({ ...resolved.model, id: options.model });
   const headers = new Headers(endpoint.headers);
   if (options.headers) new Headers(options.headers).forEach((value, key) => headers.set(key, value));
   return { client: new DecisionClient({ ...options, model: options.model, modelId: resolved.model_id, modelCatalog: catalog, baseURL: options.baseURL ?? options.base_url ?? endpoint.api_base ?? undefined, apiKey: options.apiKey ?? options.api_key ?? endpoint.api_key, headers }), resolved };

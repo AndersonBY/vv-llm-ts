@@ -32,6 +32,7 @@ import type { ChatExecutionRequest, ChatExecutionResponse } from "./execution.js
 
 export type { FetchLike } from "./transport.js";
 export interface ClientOptions extends TransportOptions {
+  backend?: string;
   modelCatalog?: ModelCatalog;
   model_catalog?: ModelCatalog;
   capabilityPolicy?: CapabilityPolicy;
@@ -100,9 +101,11 @@ export class VvLlmClient {
 
   private readonly transport: HttpTransport;
   private readonly capabilityPolicy: CapabilityPolicy;
+  private readonly backend: string | undefined;
 
   public constructor(options: ClientOptions = {}) {
     this.transport = new HttpTransport(options);
+    this.backend = options.backend;
     this.modelCatalog = options.modelCatalog ?? options.model_catalog ?? DEFAULT_MODEL_CATALOG;
     this.capabilityPolicy = options.capabilityPolicy ?? options.capability_policy ?? "warn";
 
@@ -179,7 +182,16 @@ export class VvLlmClient {
   ): Promise<ChatCompletion | AsyncIterable<ChatCompletionChunk>> {
     const stream = params.stream === true;
     const body = buildChatBody(params);
-    validateReasoningEffort(params.model, body.reasoning_effort, this.modelCatalog.capabilities(params.model), params.capability_policy ?? this.capabilityPolicy);
+    const model = params.model.startsWith("openai/") ? params.model.slice(7) : params.model;
+    const caps = this.modelCatalog.capabilities(params.model) ?? (model === params.model ? undefined : this.modelCatalog.capabilities(model));
+    validateReasoningEffort(params.model, body.reasoning_effort, caps, params.capability_policy ?? this.capabilityPolicy);
+    if (body.max_completion_tokens != null) {
+      delete body.max_tokens;
+    } else if (body.max_tokens != null && (this.backend ?? this.modelCatalog.backend(model)) === "openai"
+      && (caps?.reasoning_efforts != null || caps?.thinking === "configurable" || caps?.thinking === "always_enabled")) {
+      body.max_completion_tokens = body.max_tokens;
+      delete body.max_tokens;
+    }
     const response = await this.transport.send("/chat/completions", body, {
       headers: params.extra_headers,
       query: params.extra_query,

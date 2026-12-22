@@ -6,6 +6,8 @@
 surface shared by the Python and Rust `vv-llm` implementations. It uses the
 native `fetch` API and has no runtime dependencies.
 
+Settings clients share a catalog snapshot and keep their own overrides. Use `ModelCatalog.add` to change a catalog. Editing a returned model does not change the catalog. Chat sends the full history and leaves the output limit unset unless supplied. For OpenAI reasoning models the client maps `max_tokens` to `max_completion_tokens`. An explicit `max_completion_tokens` takes precedence.
+
 ## Supported MVP surface
 
 - Promise-based non-streaming chat completions and `AsyncIterable` SSE chat

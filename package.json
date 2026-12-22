@@ -1,6 +1,6 @@
 {
   "name": "vv-llm-ts",
-  "version": "0.3.14",
+  "version": "0.4.0",
   "description": "Strict, dependency-light TypeScript client for OpenAI-compatible chat, embeddings, and rerank APIs",
   "license": "MIT",
   "author": "VV LLM contributors",

@@ -4,18 +4,18 @@
  */
 import type { ModelConfig } from "../types.js";
 
-export const CONTRACT_VERSION = "1.3.13" as const;
+export const CONTRACT_VERSION = "1.3.14" as const;
 export const CONTRACT_SCHEMA_VERSION = 2 as const;
 export const CONTRACT_FIXTURE_VERSION = 2 as const;
-export const CONTRACT_CATALOG_REVISION = 32 as const;
-export const CONTRACT_CONSUMER_LOCK_SHA256 = "262cce119c046241d12eadf2ef6349769c2a534a7167d8e5c3a4431c87819f17" as const;
-export const CONTRACT_MANIFEST_SHA256 = "cd397cd96473776540d374e5c783f63decf880e80d9d6385cd5bb414301ad66d" as const;
-export const CONTRACT_CHECKSUMS_SHA256 = "a26e777b9bc2b094e52c70a420dc95a084fb8c8c1ebef88ce6bc9a0f298df7f2" as const;
+export const CONTRACT_CATALOG_REVISION = 33 as const;
+export const CONTRACT_CONSUMER_LOCK_SHA256 = "56bcbfddecf1d1ce497d1fb9ab7b1daae4f735d3fad5c98a2de44f48dfcfeb9b" as const;
+export const CONTRACT_MANIFEST_SHA256 = "89a5c9b2c0b5e448f23d3d0e1ac91c4fba6a5a1ac32c8149bfd8bb0db49706e7" as const;
+export const CONTRACT_CHECKSUMS_SHA256 = "463c77b654e4f8b4e50a5ca76f7a130f8e2d63c6b1da9c1115c2ca4768a61876" as const;
 export const CONTRACT_ARTIFACTS = {
-  "catalog/default-chat-catalog.json": "d842cd5c169612491c432570fdace2b5c1f4089cb5482eb8092e4777d68d3e11",
+  "catalog/default-chat-catalog.json": "8ba486942546dfb65e55edade4c4119ba2168f42d007117d69f99031fab335ff",
   "fixtures/decisions.v1.json": "910fafaf8bf87420603ac155b95ced298d7671099e9eb5adbb3abc1257b5e9c4",
   "fixtures/openai-compatible.v2.json": "b0bec6f100377be20dd0bc2646024667fd8f3bf164976143d4d6c30e1e7f7e48",
-  "fixtures/reasoning-effort.v1.json": "943d77546491f68132ab7f4e777b65bdd1cd8dea34804347da379faa5b6e4228",
+  "fixtures/reasoning-effort.v1.json": "d714e7c9f7cd73434908855e6465e357c3c5c90c1a068c76ef354d4e86cd752e",
   "fixtures/retry-after.v1.json": "7920cc8935ca6b8b94bfc723e1df74ef65a36aa147768ca53a9102152dbf6013",
   "fixtures/settings-resolution.v1.json": "616ecffa4b2e9b9d01bae633ecc3787894493ace437c706465815bf34ec16d2c",
   "schemas/chat-request.v1.schema.json": "74e7b9e66152596fc90f5913f21329c7888ab8f5e2a36f9a957cb99f780be348",
@@ -967,6 +967,76 @@ export const DEFAULT_MODEL_CONFIGS: readonly ContractCatalogModelConfig[] = [
       "reasoning_effort_aliases": {
         "minimal": "low",
         "high": "xhigh",
+        "max": "xhigh"
+      }
+    }
+  },
+  {
+    "backend": "qwen",
+    "id": "qwen4-max",
+    "context_length": 1000000,
+    "max_output_tokens": 131072,
+    "function_call_available": true,
+    "response_format_available": true,
+    "native_multimodal": true,
+    "capabilities": {
+      "tools": true,
+      "structured_output": "json_schema",
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "streaming": true,
+      "parallel_tool_calls": true,
+      "thinking": "configurable",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "reasoning_effort_aliases": {
+        "minimal": "low",
+        "medium": "high",
+        "max": "xhigh"
+      }
+    }
+  },
+  {
+    "backend": "qwen",
+    "id": "qwen4-35b-a3b",
+    "context_length": 1000000,
+    "max_output_tokens": 131072,
+    "function_call_available": true,
+    "response_format_available": true,
+    "native_multimodal": true,
+    "capabilities": {
+      "tools": true,
+      "structured_output": "json_object",
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "streaming": true,
+      "parallel_tool_calls": true,
+      "thinking": "configurable",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "reasoning_effort_aliases": {
+        "minimal": "low",
+        "medium": "high",
         "max": "xhigh"
       }
     }

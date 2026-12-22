@@ -174,9 +174,9 @@ test("default client consumes the pinned contract catalog and metadata", () => {
     input_modalities: ["text", "image"],
     reasoning_efforts: ["none", "low", "medium", "high", "xhigh", "max"],
   });
-  assert.equal(CONTRACT_VERSION, "1.3.13");
-  assert.equal(CONTRACT_CATALOG_REVISION, 32);
-  assert.equal(CONTRACT_CONSUMER_LOCK_SHA256, "262cce119c046241d12eadf2ef6349769c2a534a7167d8e5c3a4431c87819f17");
+  assert.equal(CONTRACT_VERSION, "1.3.14");
+  assert.equal(CONTRACT_CATALOG_REVISION, 33);
+  assert.equal(CONTRACT_CONSUMER_LOCK_SHA256, "56bcbfddecf1d1ce497d1fb9ab7b1daae4f735d3fad5c98a2de44f48dfcfeb9b");
   assert.equal(client.modelCatalog, DEFAULT_MODEL_CATALOG);
   assert.equal(vision?.max_image_dimension, 8192);
   assert.equal(vision?.capabilities?.thinking, "configurable");

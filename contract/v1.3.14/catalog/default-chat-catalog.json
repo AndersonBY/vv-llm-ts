@@ -866,6 +866,74 @@
               "max": "xhigh"
             }
           }
+        },
+        "qwen4-max": {
+          "id": "qwen4-max",
+          "context_length": 1000000,
+          "max_output_tokens": 131072,
+          "function_call_available": true,
+          "response_format_available": true,
+          "native_multimodal": true,
+          "capabilities": {
+            "tools": true,
+            "structured_output": "json_schema",
+            "input_modalities": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output_modalities": [
+              "text"
+            ],
+            "streaming": true,
+            "parallel_tool_calls": true,
+            "thinking": "configurable",
+            "reasoning_efforts": [
+              "none",
+              "low",
+              "high",
+              "xhigh"
+            ],
+            "reasoning_effort_aliases": {
+              "minimal": "low",
+              "medium": "high",
+              "max": "xhigh"
+            }
+          }
+        },
+        "qwen4-35b-a3b": {
+          "id": "qwen4-35b-a3b",
+          "context_length": 1000000,
+          "max_output_tokens": 131072,
+          "function_call_available": true,
+          "response_format_available": true,
+          "native_multimodal": true,
+          "capabilities": {
+            "tools": true,
+            "structured_output": "json_object",
+            "input_modalities": [
+              "text",
+              "image",
+              "video"
+            ],
+            "output_modalities": [
+              "text"
+            ],
+            "streaming": true,
+            "parallel_tool_calls": true,
+            "thinking": "configurable",
+            "reasoning_efforts": [
+              "none",
+              "low",
+              "high",
+              "xhigh"
+            ],
+            "reasoning_effort_aliases": {
+              "minimal": "low",
+              "medium": "high",
+              "max": "xhigh"
+            }
+          }
         }
       }
     },

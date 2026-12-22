@@ -136,6 +136,22 @@
       "valid": true
     },
     {
+      "model": "qwen4-max",
+      "reasoning_efforts": [
+        "none",
+        "low",
+        "high",
+        "xhigh"
+      ],
+      "reasoning_effort_aliases": {
+        "minimal": "low",
+        "medium": "high",
+        "max": "xhigh"
+      },
+      "reasoning_effort": "medium",
+      "valid": true
+    },
+    {
       "model": "alias-target-overridden",
       "reasoning_efforts": [
         "low"

@@ -7,15 +7,15 @@ import type { ModelConfig } from "../types.js";
 export const CONTRACT_VERSION = "1.3.14" as const;
 export const CONTRACT_SCHEMA_VERSION = 2 as const;
 export const CONTRACT_FIXTURE_VERSION = 2 as const;
-export const CONTRACT_CATALOG_REVISION = 33 as const;
-export const CONTRACT_CONSUMER_LOCK_SHA256 = "56bcbfddecf1d1ce497d1fb9ab7b1daae4f735d3fad5c98a2de44f48dfcfeb9b" as const;
-export const CONTRACT_MANIFEST_SHA256 = "89a5c9b2c0b5e448f23d3d0e1ac91c4fba6a5a1ac32c8149bfd8bb0db49706e7" as const;
-export const CONTRACT_CHECKSUMS_SHA256 = "463c77b654e4f8b4e50a5ca76f7a130f8e2d63c6b1da9c1115c2ca4768a61876" as const;
+export const CONTRACT_CATALOG_REVISION = 34 as const;
+export const CONTRACT_CONSUMER_LOCK_SHA256 = "5db0ce31dfce05e089122c5faaef24d19a51aaab2dbdb1de65bec2ec38e59999" as const;
+export const CONTRACT_MANIFEST_SHA256 = "616636904e4bad8ea6cce12d6e065d1f3ccf7f4b925ef5cff8d7024e5d290e97" as const;
+export const CONTRACT_CHECKSUMS_SHA256 = "3ad924bdbbea487071d5754dd94de7aa59d38acd7261995b865aa9e96fce91d7" as const;
 export const CONTRACT_ARTIFACTS = {
-  "catalog/default-chat-catalog.json": "8ba486942546dfb65e55edade4c4119ba2168f42d007117d69f99031fab335ff",
+  "catalog/default-chat-catalog.json": "74f6ad2d3e62b57607e95e2c900c37a3485d95a9157bf09b4de027dc2ace793d",
   "fixtures/decisions.v1.json": "910fafaf8bf87420603ac155b95ced298d7671099e9eb5adbb3abc1257b5e9c4",
   "fixtures/openai-compatible.v2.json": "b0bec6f100377be20dd0bc2646024667fd8f3bf164976143d4d6c30e1e7f7e48",
-  "fixtures/reasoning-effort.v1.json": "d714e7c9f7cd73434908855e6465e357c3c5c90c1a068c76ef354d4e86cd752e",
+  "fixtures/reasoning-effort.v1.json": "850747b1d2cc0315688db98840965ebdee426b523b84c0319dafcb8147e1425f",
   "fixtures/retry-after.v1.json": "7920cc8935ca6b8b94bfc723e1df74ef65a36aa147768ca53a9102152dbf6013",
   "fixtures/settings-resolution.v1.json": "616ecffa4b2e9b9d01bae633ecc3787894493ace437c706465815bf34ec16d2c",
   "schemas/chat-request.v1.schema.json": "74e7b9e66152596fc90f5913f21329c7888ab8f5e2a36f9a957cb99f780be348",
@@ -161,6 +161,36 @@ export const DEFAULT_MODEL_CONFIGS: readonly ContractCatalogModelConfig[] = [
       "reasoning_efforts": [
         "low",
         "high",
+        "max"
+      ]
+    }
+  },
+  {
+    "backend": "moonshot",
+    "id": "kimi-k3.2-flash",
+    "context_length": 1048576,
+    "max_output_tokens": 1048576,
+    "function_call_available": true,
+    "response_format_available": true,
+    "native_multimodal": true,
+    "capabilities": {
+      "tools": true,
+      "structured_output": "json_schema",
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ],
+      "streaming": true,
+      "thinking": "always_enabled",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
         "max"
       ]
     }

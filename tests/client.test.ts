@@ -19,6 +19,7 @@ import {
   toChatCompletionCreateParams,
   type FetchLike,
   type ChatCompletionChunk,
+  type ChatCompletionCreateParams,
   type CanonicalImageUrlContentPart,
   type CanonicalTextContentPart,
   type EndpointBindingInput,
@@ -175,8 +176,8 @@ test("default client consumes the pinned contract catalog and metadata", () => {
     reasoning_efforts: ["none", "low", "medium", "high", "xhigh", "max"],
   });
   assert.equal(CONTRACT_VERSION, "1.3.14");
-  assert.equal(CONTRACT_CATALOG_REVISION, 33);
-  assert.equal(CONTRACT_CONSUMER_LOCK_SHA256, "56bcbfddecf1d1ce497d1fb9ab7b1daae4f735d3fad5c98a2de44f48dfcfeb9b");
+  assert.equal(CONTRACT_CATALOG_REVISION, 34);
+  assert.equal(CONTRACT_CONSUMER_LOCK_SHA256, "5db0ce31dfce05e089122c5faaef24d19a51aaab2dbdb1de65bec2ec38e59999");
   assert.equal(client.modelCatalog, DEFAULT_MODEL_CATALOG);
   assert.equal(vision?.max_image_dimension, 8192);
   assert.equal(vision?.capabilities?.thinking, "configurable");
@@ -903,6 +904,23 @@ test("Gemini level conflicts and unsupported minimal fail before transport", asy
   }
   await assert.rejects(client.completeChat({ model: "gemini-3.8-flash", messages: [], extra_body: { google: { thinking_config: { thinking_level: "low", thinkingLevel: "high" } } } }), /Conflicting Gemini/);
   await assert.rejects(client.completeChat({ model: "gemini-3.8-flash", messages: [], reasoning_effort: "high", extra_body: { google: { thinking_config: { thinkingLevel: "high" } } } }), /conflicts/);
+});
+
+test("Kimi K3.2 Flash preserves all five reasoning efforts and rejects none", () => {
+  const model = DEFAULT_MODEL_CATALOG.get("kimi-k3.2-flash");
+  assert.ok(model);
+  assert.equal(model.capabilities?.thinking, "always_enabled");
+  for (const effort of ["low", "medium", "high", "xhigh", "max"]) {
+    validateReasoningEffort(model.id, effort, model.capabilities, "strict");
+    const params: ChatCompletionCreateParams = toChatCompletionCreateParams({
+      model: model.id,
+      messages: [],
+      options: { reasoning_effort: effort },
+    });
+    assert.equal(params.reasoning_effort, effort);
+    assert.equal(params.thinking, undefined);
+  }
+  assert.throws(() => validateReasoningEffort(model.id, "none", model.capabilities, "strict"), /reasoning_effort/);
 });
 
 test("Kimi K3.1 Pro exposes the official limits and effort choices", () => {

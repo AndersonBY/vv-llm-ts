@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 - 2026-12-23
+
+- Add Moonshot `kimi-k3.2-flash` through shared contract 1.3.14 (catalog
+  revision 34), including five documented reasoning efforts.
+
 ## 0.4.0 - 2026-12-23
 
 - Share model catalog snapshots across settings clients and isolate alias overrides. Use ModelCatalog.add to update entries. Reads now return copies.

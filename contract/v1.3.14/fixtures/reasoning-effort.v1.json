@@ -2,6 +2,18 @@
   "schema_version": 1,
   "capability_cases": [
     {
+      "model": "kimi-k3.2-flash",
+      "reasoning_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "reasoning_effort": "xhigh",
+      "valid": true
+    },
+    {
       "model": "unknown",
       "reasoning_efforts": null,
       "reasoning_effort": null,
